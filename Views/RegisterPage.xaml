@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels ="clr-namespace:ProphercyApp.ViewModels"
+             x:Class="ProphercyApp.Views.RegisterPage"
+             Title="Реєстрація"
+             BackgroundColor="#1a1a2e">
+
+    <ContentPage.BindingContext>
+        <viewmodels:RegisterViewModel/>
+    </ContentPage.BindingContext>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="30"
+                             Spacing="20"
+                             VerticalOptions="Center">
+
+            <Label Text="Створити акаунт"
+                   FontSize="32"
+                   FontAttributes="Bold"
+                   TextColor="#eee"
+                   HorizontalOptions="Center"/>
+
+            <Label Text="Приєднюйся до нас"
+                   FontSize="16"
+                   TextColor="#aaa"
+                   HorizontalOptions="Center"
+                   Margin="0,0,0,20"/>
+
+            <Frame BorderColor="#4a4a6a"
+                   CornerRadius="10"
+                   Padding="0"
+                   BackgroundColor="#16213e">
+
+                <Entry Placeholder="Ім'я"
+                       Text="{Binding Name}"
+                       PlaceholderColor="#888"
+                       TextColor="White"
+                       HeightRequest="50"
+                       Margin="15,0"/>
+            </Frame>
+
+            <Frame BorderColor="#4a4a6a"
+               CornerRadius="10"
+               Padding="0"
+               BackgroundColor="#16213e">
+
+                <Entry Placeholder="Email"
+                    Text="{Binding Email}"
+                    Keyboard="Email"
+                    PlaceholderColor="#888"
+                    TextColor="White"
+                    HeightRequest="50"
+                    Margin="15,0"/>
+            </Frame>
+
+            <Frame BorderColor="#4a4a6a"
+               CornerRadius="10"
+               Padding="0"
+               BackgroundColor="#16213e">
+
+                <Entry Placeholder="Пароль"
+                    Text="{Binding Password}"
+                    IsPassword="True"
+                    PlaceholderColor="#888"
+                    TextColor="White"
+                    HeightRequest="50"
+                    Margin="15,0"/>
+            </Frame>
+
+            <Frame BorderColor="#4a4a6a"
+                CornerRadius="10"
+                Padding="0"
+                BackgroundColor="#16213e">
+
+                <Entry Placeholder="Підтвердіть Пароль"
+                    Text="{Binding ConfirmPassword}"
+                    IsPassword="True"
+                    PlaceholderColor="#888"
+                    TextColor="White"
+                    HeightRequest="50"
+                    Margin="15,0"/>
+            </Frame>
+
+            <Button Text="Зареєструватися"
+                    Command="{Binding RegisterCommand}"
+                    BackgroundColor="#9d4edd"
+                    TextColor="White"
+                    FontSize="18"
+                    FontAttributes="Bold"
+                    CornerRadius="10"
+                    HeightRequest="55"
+                    Margin="0,20,0,0"/>
+
+            <HorizontalStackLayout HorizontalOptions="Center"
+                                   Spacing="5">
+
+                <Label Text="Вже є акаунт?"
+                       TextColor="#aaa"
+                       FontSize="14"/>
+
+                <Label Text="Увійти"
+                       TextColor="#9d4edd"
+                       FontSize="14"
+                       FontAttributes="Bold"
+                       TextDecorations="Underline">
+                    <Label.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding GoToLoginCommand}"/>
+                    </Label.GestureRecognizers>                    
+                </Label>
+
+            </HorizontalStackLayout>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
